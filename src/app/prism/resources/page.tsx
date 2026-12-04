@@ -45,9 +45,6 @@ export default function ResourcesPage() {
                 <div className="flex-1">
                   <h2 className="font-bold text-lg mb-1">{item.title}</h2>
                   <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-2">{item.desc}</p>
-                  {item.note && (
-                    <p className="text-xs text-[var(--text-tertiary)]">{item.note}</p>
-                  )}
                 </div>
                 <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
                   <a
