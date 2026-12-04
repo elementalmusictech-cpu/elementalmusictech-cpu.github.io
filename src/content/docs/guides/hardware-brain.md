@@ -63,7 +63,7 @@ For live performance: leave Prism's interface on the step grid or FX view, and w
 
 ## Adding a Launchkey Mini MK4
 
-The Launchkey Mini MK4 IAP ($4.99) adds keyboard and encoder control. Connect the Launchkey alongside the Launchpad — both work simultaneously with complementary modes. The Launchkey provides a physical keyboard for playing notes into Prism's retroactive capture buffer, encoder control for parameter adjustments, and additional navigation.
+The Launchkey Mini MK4 adds keyboard and encoder control. Connect the Launchkey alongside the Launchpad — both work simultaneously with complementary modes. The Launchkey provides a physical keyboard for playing notes into Prism's retroactive capture buffer, encoder control for parameter adjustments, and additional navigation.
 
 With Launchpad + Launchkey + Prism on iPad, you have a three-device hardware rig controlled by a unified sequencing brain. The iPad shows the full picture; the Launchpad handles step control and scenes; the Launchkey handles playing and parameter control.
 
@@ -71,7 +71,7 @@ With Launchpad + Launchkey + Prism on iPad, you have a three-device hardware rig
 
 ## Adding Ableton Live
 
-Install the Prism Ableton Remote Script on your laptop. Connect iPad and laptop to the same network or via USB.
+Run the Prism + Ableton installer (from the Resources page) on your laptop. Connect iPad and laptop to the same network or via USB.
 
 Once connected, the script performs a ping-pong handshake with Ableton that auto-maps 16 Ableton tracks, captures track names, macro names, and drum pad names, and syncs Ableton's track colors to Prism's interface. Prism's CC 1–16 map directly to Ableton Macros 1–16.
 

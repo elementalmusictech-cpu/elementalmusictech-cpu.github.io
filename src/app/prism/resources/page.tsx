@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Prism Resources — Manual, Ableton Script & Downloads",
+  title: "Prism Resources — Manual, Ableton Installer & Downloads",
   description:
-    "Download the Prism PDF manual and Ableton Live Remote Script. Everything you need to set up and master the 16-track MIDI step sequencer.",
+    "Download the Prism PDF manual and the Prism + Ableton installer. Everything you need to set up and master the 16-track MIDI step sequencer.",
 };
 
 const DOWNLOADS = [
@@ -16,19 +16,11 @@ const DOWNLOADS = [
     label: "View Manual",
   },
   {
-    title: "Ableton Live Remote Script",
-    desc: "The Python control script for Ableton Live integration. Enables bi-directional sync, automatic track mapping, and CC-to-Macro routing.",
-    meta: "ZIP · Python script",
-    href: "https://github.com/user-attachments/files/28638378/PrismScript.zip",
-    label: "Download Script",
-    note: "Installation guide in the manual — Chapter 9, or see the Docs page.",
-  },
-  {
-    title: "Prism Ableton Installer — 0.2 Beta",
-    desc: "Beta installer for Prism’s Ableton Live integration.",
-    meta: "ZIP · 1.3 MB · Beta",
-    href: "/downloads/Prism-Ableton-Installer-0.2.zip",
-    label: "Download Beta Installer",
+    title: "Prism + Ableton Installer",
+    desc: "Installs Prism’s Ableton Live integration on your Mac. Enables bi-directional sync, automatic track mapping, and CC-to-Macro routing.",
+    meta: "ZIP · macOS 15+ · v1.0",
+    href: "/downloads/Prism-Ableton-Installer-1.0.zip",
+    label: "Download Installer",
   },
 ];
 

@@ -28,13 +28,7 @@ Prism is a 16-track AUv3 MIDI step sequencer for iPhone and iPad. It sequences e
 
 ## Pricing
 
-- Base: $19.99 (iPhone and iPad)
-- Euclidean Sequencer Extension: $4.99
-- LFO Extension: $4.99
-- Step FX: $4.99
-- Multi-Sequencer: $4.99
-- Launchkey Mini MK4 Control: $4.99
-- Fully unlocked: ~$44.94
+- $24.99 (iPhone and iPad) — every feature included, no in-app purchases
 
 ## Platform
 

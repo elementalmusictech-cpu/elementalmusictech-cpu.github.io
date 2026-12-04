@@ -19,7 +19,7 @@ const hwCompetitors = [
 ];
 
 const hwRows = [
-  ["Price (USD)", "~$45 fully unlocked", "$749", "$999", "$879", "$2,199", "$2,300", "$599", "$735"],
+  ["Price (USD)", "$24.99", "$749", "$999", "$879", "$2,199", "$2,300", "$599", "$735"],
   ["Tracks", "16 MIDI tracks", "16 MIDI tracks", "16 audio/MIDI tracks", "8 sequencers × 8 tracks", "16 MIDI tracks", "8 instrument + 8 aux", "16 polyphonic MIDI tracks", "8 tracks (16 in song mode)"],
   ["Steps per pattern", "512 (32 pages × 16)", "32 bars at 192 PPQN", "128 per track", "128 per sequencer", "256", "64 (4 pages × 16)", "Euclidean, variable length", "128 per track"],
   ["Parameter locks", "Yes, with smoothing and jitter", "Yes, automation lanes", "Yes, Elektron P-Locks", "Yes", "CK Patterns", "Yes, vector smoothing", "Per-step CC values", "Per-step FX values"],
@@ -51,7 +51,7 @@ const iosCompetitors = [
 ];
 
 const iosRows = [
-  ["Price (USD)", "~$45 fully unlocked", "~$20 + IAPs", "~$10", "~$10", "~$5 + IAPs", "~$10", "~$5"],
+  ["Price (USD)", "$24.99", "~$20 + IAPs", "~$10", "~$10", "~$5 + IAPs", "~$10", "~$5"],
   ["Tracks", "16 MIDI tracks", "16 tracks", "1 per plugin instance", "16 MIDI channels", "64 sample pads", "16 MIDI tracks", "16 MIDI tracks"],
   ["Sequencing style", "Hardware-style step grid", "Step grid + piano roll + modular", "Per-plugin (bassline, X0X, arp)", "Piano roll and clip launcher", "Finger drumming + loop sequencer", "Piano roll and timeline", "Step grid drum sequencer"],
   ["Steps per pattern", "512 (32 pages × 16)", "256, polyrhythmic lengths", "Up to 64 per plugin", "Clip-based, variable", "Sequence-based, variable", "Clip-based, variable", "64"],
@@ -209,11 +209,11 @@ export default function ComparePage() {
                   What the table doesn&rsquo;t capture: Prism is a
                   portable MIDI step sequencer that runs on a device you
                   already own, receives continuous updates, and costs
-                  roughly 1/15th to 1/50th the price of the hardware
+                  roughly 1/25th to 1/90th the price of the hardware
                   above. The iOS platform isn&rsquo;t a compromise —
                   it&rsquo;s what makes 16 tracks, 512 steps, 6 LFOs per
                   track, Euclidean sequencing, and parameter locks with
-                  smoothing possible for under $50.
+                  smoothing possible for $24.99.
                 </p>
               </div>
             </>
@@ -292,7 +292,7 @@ export default function ComparePage() {
       <section className="border-t border-[var(--border)] py-16 px-6 text-center">
         <div className="max-w-xl mx-auto">
           <p className="text-[var(--text-secondary)] mb-2 text-sm font-mono">
-            Starting at $19.99
+            $24.99 · Everything included
           </p>
           <h2 className="text-3xl font-bold text-[var(--text-primary)] mb-6">
             Ready to try it?

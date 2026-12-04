@@ -67,8 +67,8 @@ The Euclidean generator has two views:
 
 ---
 
-## The Euclidean Sequencer Extension IAP
+## Three Layers, Included
 
-The full Euclidean generator — including three-layer blending, ghost note blocking, and per-pad polyrhythmic integration — is available as the Euclidean Sequencer Extension IAP ($4.99). A simplified single-layer Euclidean generator is available in the base version.
+The full Euclidean generator — including three-layer blending, ghost note blocking, and per-pad polyrhythmic integration — is included with Prism.
 
 > For a detailed comparison against Hapax, OXI One, Torso T-1, and Elektron, see **Prism vs. Hardware Sequencers**.

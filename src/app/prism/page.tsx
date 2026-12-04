@@ -26,10 +26,6 @@ const FUSE_MODES = [
   { icon: "/images/melt.svg", name: "Melt", desc: "Combine two tracks into a third that neither could produce alone.", accent: true },
 ];
 
-const IAPS = [
-  "Euclidean Sequencer", "LFO Extension", "Step FX", "Multi-Sequencer", "Launchkey Control",
-];
-
 const schemaMarkup = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -42,7 +38,7 @@ const schemaMarkup = {
   "downloadUrl": "https://apps.apple.com/us/app/prism-midi-sequencer/id6502302630",
   "offers": {
     "@type": "Offer",
-    "price": "19.99",
+    "price": "24.99",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"
   },
@@ -79,8 +75,8 @@ export default function PrismHome() {
       <section className="flex flex-col items-center justify-center px-4 md:px-6 pt-16 md:pt-24 pb-6 md:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-5xl w-full">
           <div className="border border-[var(--border)] rounded-sm p-5 md:p-8 bg-[var(--bg-secondary)]">
-            <div className="text-5xl md:text-6xl font-bold mb-2"><span className="bg-[var(--cta)] text-[var(--bg-primary)] px-2">$20</span></div>
-            <div className="font-mono text-xs tracking-widest uppercase text-[var(--text-primary)] mb-1">+ IAP </div>
+            <div className="text-5xl md:text-6xl font-bold mb-2"><span className="bg-[var(--cta)] text-[var(--bg-primary)] px-2">$24.99</span></div>
+            <div className="font-mono text-xs tracking-widest uppercase text-[var(--text-primary)] mb-1">Everything included</div>
             <div className="text-sm text-[var(--text-tertiary)]">vs. $599 – $2,500 hardware</div>
           </div>
           <div className="border border-[var(--border)] rounded-sm p-5 md:p-8 bg-[var(--bg-secondary)]">
