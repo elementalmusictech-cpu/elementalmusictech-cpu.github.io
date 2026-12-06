@@ -107,7 +107,7 @@ function renderFolders() {
     const row = folderRow(s.handle.name, remove);
     if (needsReal) {
       const input = document.createElement('input'); input.type = 'text'; input.value = s.realPath;
-      input.placeholder = `Location on your Mac, e.g. /Users/Shared or /Volumes/Drive/${s.handle.name}`;
+      input.placeholder = `Location on your computer, e.g. /Users/Shared or D:\\NI Content\\${s.handle.name}`;
       input.oninput = () => { s.realPath = input.value.trim(); saveSettings(); };
       row.append(input);
     }
@@ -794,10 +794,12 @@ function patchPad(block, id, name, absolutePath, size, mtime, info) {
   return block;
 }
 
+// Racks store each sample's full location: /Users/… on a Mac, C:/… on Windows (Live uses forward slashes there too).
 function realPathFor(entry) {
-  const real = state.sources[entry.src].realPath.replace(/\/+$/, '');
+  const real = state.sources[entry.src].realPath.replaceAll('\\', '/').replace(/\/+$/, '');
   return `${real}/${entry.rel}`;
 }
+const isFullPath = p => p.startsWith('/') || /^[a-z]:[\\/]/i.test(p) || p.startsWith('\\\\');
 
 async function writeAbletonRack(kit, rackDir, rackName, previewDir) {
   const t = await template();
@@ -849,7 +851,7 @@ async function convert() {
   if ($('test-run').checked) kits = kits.slice(0, Math.max(1, Number($('test-count').value) || 10));
   if (dir.writer === 'ableton') {
     const missing = [...new Set(kits.flatMap(k => k.pads.filter(p => p && p.file).map(p => p.file.src)))]
-      .filter(i => !state.sources[i].realPath.startsWith('/'));
+      .filter(i => !isFullPath(state.sources[i].realPath));
     if (missing.length) {
       $('convert-status').innerHTML = '';
       $('convert-status').append(Object.assign(document.createElement('span'), { className: 'bad', textContent: `Enter the real location for: ${missing.map(i => state.sources[i].handle.name).join(', ')}.` }));

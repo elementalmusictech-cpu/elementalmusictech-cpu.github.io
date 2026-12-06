@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/prism/resources`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/prism/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/prism/tools/kit-converter`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/prism/tools/midi-collector`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: base, lastModified: now, changeFrequency: "monthly", priority: 0.5 }
   ];
 }

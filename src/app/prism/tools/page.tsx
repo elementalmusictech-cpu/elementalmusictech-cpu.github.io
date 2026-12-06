@@ -10,8 +10,7 @@ export const metadata: Metadata = {
 const TOOLS = [
   {
     title: "Kit Converter",
-    tag: "Beta",
-    desc: "Turn your Native Instruments Maschine kits into Ableton Drum Racks or Flint kits for Prism. Runs in Chrome on your Mac, and your audio never leaves it.",
+    desc: "Turn your Native Instruments Maschine kits into Ableton Drum Racks or Flint kits for Prism. Runs in your browser on Mac or Windows, and your audio never leaves your computer.",
     href: "/prism/tools/kit-converter",
   },
 ];
@@ -35,10 +34,7 @@ export default function ToolsPage() {
               className="group border border-[var(--border)] rounded-xl p-6 flex flex-col sm:flex-row sm:items-center gap-6 hover:border-[var(--border-hover)] hover:bg-[var(--bg-secondary)] transition-colors"
             >
               <div className="flex-1">
-                <div className="flex items-center gap-3 mb-1">
-                  <h2 className="font-bold text-lg">{tool.title}</h2>
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-[var(--accent)]">{tool.tag}</span>
-                </div>
+                <h2 className="font-bold text-lg mb-1">{tool.title}</h2>
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{tool.desc}</p>
               </div>
               <span className="text-sm text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] transition-colors shrink-0">Open →</span>
