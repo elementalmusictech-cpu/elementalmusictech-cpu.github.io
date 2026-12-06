@@ -13,6 +13,11 @@ const TOOLS = [
     desc: "Turn your Native Instruments Maschine kits into Ableton Drum Racks or Flint kits for Prism. Runs in your browser on Mac or Windows, and your audio never leaves your computer.",
     href: "/prism/tools/kit-converter",
   },
+  {
+    title: "MIDI Collector",
+    desc: "Gather the MIDI clips from your Ableton library and other folders, sorted by role, ready for Prism's MIDI browser. Runs in Chrome on your Mac, and your files never leave it.",
+    href: "/prism/tools/midi-collector",
+  },
 ];
 
 export default function ToolsPage() {
