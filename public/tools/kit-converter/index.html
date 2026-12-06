@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flint — Kit Converter</title>
+<style>
+/* Theme tokens copied from the Alchemy Electronica site (src/app/globals.css).
+   Corners follow Prism's globalCornerRadius (1.2 pt), so everything is near-square. */
+:root{
+  color-scheme:dark;
+  --bg-primary:#0A0A0A;--bg-secondary:#111111;--bg-tertiary:#1A1A1A;--bg-card:#141414;
+  --text-primary:#E8E8E8;--text-secondary:#9A9489;--text-tertiary:#666666;
+  --accent:#C8A24D;--accent-hover:#D4B465;--accent-dim:rgba(200,162,77,.12);--accent-ink:#E0C674;
+  --cta:#D4A03A;--cta-hover:#E0B84E;
+  --border:rgba(255,255,255,.08);--border-hover:rgba(255,255,255,.14);--border-accent:rgba(200,162,77,.25);
+  --radius:2px;
+  --font-body:Inter,"Exo 2",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ok:var(--accent-ink);--warn:#E39B5B;--bad:#FF6B6B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg-primary);color:var(--text-primary);font:14px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:var(--accent-dim);color:var(--accent)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+[hidden]{display:none!important}
+
+/* Top bar (stands in for the site nav until the page moves into the site). */
+.topbar{position:sticky;top:0;z-index:50;height:64px;display:flex;align-items:center;padding:0 24px;background:rgba(10,10,10,.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.topbar .inner{max-width:1100px;width:100%;margin:0 auto;display:flex;align-items:center;gap:10px}
+.wordmark{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.wordmark span{color:var(--text-tertiary);font-weight:500}
+.local{margin-left:auto;font:10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-tertiary)}
+
+/* Page header, matching the Profile Builder page. */
+.hero{max-width:1100px;margin:0 auto;padding:64px 24px 32px}
+.eyebrow{font:10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font-size:clamp(36px,5vw,48px);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0 0 12px}
+.lede{font-size:18px;color:var(--text-secondary);max-width:42rem;margin:0}
+
+main{max-width:1100px;margin:0 auto;padding:0 24px 96px}
+section{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);padding:20px 22px;margin:0 0 16px}
+.step{display:block;font:10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:4px 0 14px}
+.hint{color:var(--text-tertiary);font-size:12px;margin:0 0 12px}
+
+button{font:inherit;font-size:12px;cursor:pointer;border:1px solid var(--border);background:transparent;border-radius:var(--radius);color:var(--text-secondary);padding:7px 14px;transition:color .15s,border-color .15s,background .15s}
+button:hover:not(:disabled){color:var(--text-primary);border-color:var(--border-hover)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--cta);border-color:var(--cta);color:var(--bg-primary);font-weight:600;padding:8px 22px}
+button.primary:hover:not(:disabled){background:var(--cta-hover);border-color:var(--cta-hover);color:var(--bg-primary)}
+button.small{padding:3px 10px;font-size:11px}
+button.link{border:0;padding:0;font-size:11px;color:var(--text-tertiary)}
+button.link:hover:not(:disabled){color:var(--text-primary)}
+
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:10px 18px;font-size:13px}
+.seg button.on{background:var(--accent-dim);border-color:var(--border-accent);color:var(--accent-ink);font-weight:600}
+
+input[type=text],input[type=number],input[type=search]{background:var(--bg-tertiary);color:var(--text-primary);border:1px solid var(--border);border-radius:var(--radius);padding:6px 9px;font:inherit;font-size:13px}
+input[type=text]:focus,input[type=number]:focus,input[type=search]:focus{outline:none;border-color:var(--border-accent)}
+input[type=number]{width:60px;padding:3px 6px}
+input[type=checkbox]{accent-color:var(--accent);margin:0}
+
+/* Step 2: two matching columns, From and To. */
+/* Both columns share row tracks (subgrid), so label, hints, list and button line up across them. */
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:12px}
+.pick{display:grid;grid-row:span 4;grid-template-rows:subgrid;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-secondary);padding:16px}
+@media (max-width:720px){.pick-grid{grid-template-columns:1fr}.pick+.pick{margin-top:12px}}
+.pick-label{font:10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary);margin:0 0 4px}
+.folder-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.folder{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);padding:8px 10px}
+.folder .line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.folder .name{font-size:13px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder input{width:100%;margin-top:8px;font-size:12px}
+.folder.empty{border-style:dashed;background:transparent;color:var(--text-tertiary);font-size:12px}
+.pick > button{justify-self:start}
+
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.spacer{flex:1}
+label{font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:8px}
+.options{display:flex;flex-direction:column;gap:10px}
+.summary{font-size:13px;color:var(--text-secondary);margin:12px 0 0}
+.summary:empty{display:none}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+
+.kits{margin-top:12px;max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-secondary)}
+.kit{border-bottom:1px solid var(--border)}.kit:last-child{border-bottom:0}
+.kit>.head{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:13px;cursor:pointer;transition:background .15s}
+.kit>.head:hover{background:var(--bg-tertiary)}
+.kit .kname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kit .group{color:var(--text-tertiary);font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font:10px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:var(--radius);border:1px solid currentColor}
+.detail{padding:6px 14px 14px 38px}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:640px}
+.pad{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);padding:5px 8px;font-size:11px;min-height:44px;overflow:hidden}
+.pad b{font:10px var(--font-mono);color:var(--text-tertiary);display:block;font-weight:400}
+.pad.empty{opacity:.35}.pad.missing{border-color:rgba(255,107,107,.4);color:var(--bad)}
+.notes{font-size:12px;color:var(--warn);margin:8px 0 0;padding-left:16px}
+.notes.bad{color:var(--bad)}
+
+.actions{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+progress{width:100%;height:6px;accent-color:var(--accent);margin-top:12px}
+pre{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font:12px/1.55 var(--font-mono);color:var(--text-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;margin:12px 0 0}
+pre:empty{display:none}
+.note{border:1px solid var(--border-accent);border-radius:var(--radius);background:var(--accent-dim);color:var(--accent-ink);font-size:12px;padding:10px 14px;margin:0 0 16px}
+</style>
+</head>
+<body>
+<main style="max-width:896px;padding-top:0">
+  <div id="browser-note" class="note" hidden>The Kit Converter needs Chrome or Edge on a Mac. Open this page there to use it.</div>
+
+  <section>
+    <span class="step">01</span><h2>Convert to</h2>
+    <div class="seg" id="direction">
+      <button data-dir="ni-ableton">NI → Ableton</button>
+      <button data-dir="ni-flint">NI → Flint</button>
+    </div>
+  </section>
+
+  <section>
+    <span class="step">02</span><h2>Folders</h2>
+    <div class="pick-grid">
+      <div class="pick">
+        <p class="pick-label">From</p>
+        <div>
+          <p class="hint">The folder with your NI content. For most people that's /Users/Shared.</p>
+          <p class="hint" id="real-hint">Ableton racks find samples by their full location, so confirm where each folder is on your Mac.</p>
+        </div>
+        <div class="folder-list" id="sources"></div>
+        <button id="add-source">+ Add folder</button>
+      </div>
+      <div class="pick">
+        <p class="pick-label">To</p>
+        <div><p class="hint">Converted kits are saved here. Move them into Ableton or onto your iPad afterwards.</p></div>
+        <div class="folder-list" id="output-list"></div>
+        <button id="choose-output">Choose folder</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="step">03</span><h2>Kits</h2>
+    <div class="row" style="margin-top:0"><button id="scan">Scan for kits</button></div>
+    <p class="summary" id="scan-summary"></p>
+    <div class="row" id="kit-tools" hidden>
+      <input type="search" id="filter" placeholder="Filter kits">
+      <span class="spacer"></span>
+      <button id="all-on" class="small">Select all</button>
+      <button id="all-off" class="small">Select none</button>
+    </div>
+    <div class="kits" id="kits" hidden></div>
+  </section>
+
+  <section>
+    <span class="step">04</span><h2>Output</h2>
+    <div class="options">
+      <label id="pack-label">Pack name <input type="text" id="pack-name" value="NI Kits"></label>
+      <label><input type="checkbox" id="organize"> One folder per library</label>
+      <label><input type="checkbox" id="skip-existing"> Skip kits already in the output folder</label>
+      <label><input type="checkbox" id="test-run"> Test run: convert only the first <input type="number" id="test-count" value="10" min="1"> selected kits</label>
+    </div>
+    <div class="row actions">
+      <span class="spacer"></span>
+      <button id="cancel" hidden>Cancel</button>
+      <button id="convert" class="primary" disabled>Convert</button>
+    </div>
+    <progress id="progress" value="0" max="1" hidden></progress>
+    <p class="summary" id="convert-status"></p>
+    <pre id="report"></pre>
+  </section>
+</main>
+<script src="template.js"></script>
+<script src="app.js"></script>
+<script>
+// Inside the website, tell the page how tall the converter is so its frame grows with it.
+if (window.parent !== window) {
+  const report = () => parent.postMessage({ kitConverterHeight: Math.ceil(document.body.getBoundingClientRect().height) }, location.origin);
+  new ResizeObserver(report).observe(document.body);
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const FOOTER_LINKS = [
   { heading: "Product", links: [{ label: "Features", href: "/prism/features" }, { label: "Compare", href: "/prism/compare" }, { label: "Download", href: "/prism/download" }] },
-  { heading: "Learn", links: [{ label: "Docs", href: "/prism/docs" }, { label: "Resources", href: "/prism/resources" }, { label: "Blog", href: "/prism/blog" }] },
+  { heading: "Learn", links: [{ label: "Docs", href: "/prism/docs" }, { label: "Resources", href: "/prism/resources" }, { label: "Tools", href: "/prism/tools" }, { label: "Blog", href: "/prism/blog" }] },
   { heading: "Community", links: [
     // { label: "Community", href: "/prism/community" },
     { label: "Discord", href: "https://discord.gg/v46ywMDNgw" },

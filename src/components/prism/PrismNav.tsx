@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   // { label: "Community", href: "/prism/community" },
   { label: "Manual", href: "/prism/manual" },
   { label: "Resources", href: "/prism/resources" },
+  { label: "Tools", href: "/prism/tools" },
   { label: "Blog", href: "/prism/blog" },
 ];
 
